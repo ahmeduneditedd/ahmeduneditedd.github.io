@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ahmed Magdy, Wrapped · ahmeduneditedd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Caveat:wght@600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#fbf3e8; --cream2:#f6ead9; --blush:#f7dee1; --rose:#e2879f; --rose2:#f3cdd4;
+ --lilac:#ece3f3; --peri:#e3e4f4; --maroon:#7c1d2e; --deep:#5d1422; --ink:#221317;
+ --red:#b03026;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--cream);color:var(--ink);font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+
+/* ---------- fixed chrome ---------- */
+.brand{position:fixed;top:16px;left:18px;z-index:50;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.brand .star{color:var(--red);font-size:18px;animation:spin 9s linear infinite;display:inline-block}
+.brand .nm{font-family:'Archivo Black';font-size:15px;letter-spacing:.02em}
+.brand .nm sup{font-size:9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:5px;width:min(46vw,420px)}
+.prog i{flex:1;height:4px;border-radius:99px;background:rgba(34,19,23,.16);overflow:hidden;cursor:pointer}
+.prog i b{display:block;height:100%;width:0;background:var(--maroon);border-radius:99px}
+.prog i.done b{width:100%}
+.prog i.on b{animation:fill 7s linear forwards}
+@keyframes fill{to{width:100%}}
+.idx{position:fixed;top:34px;right:18px;z-index:50;font-family:'Archivo Black';font-size:12px;letter-spacing:.14em;background:var(--ink);color:var(--cream);padding:6px 12px;border-radius:99px}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+.dots button{width:9px;height:9px;border-radius:99px;border:0;background:rgba(34,19,23,.25);cursor:pointer;transition:.25s;position:relative}
+.dots button.on{background:var(--maroon);transform:scale(1.5)}
+.dots button span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon);background:var(--cream);border:1px solid rgba(124,29,46,.25);padding:3px 9px;border-radius:99px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.dots button:hover span{opacity:1}
+@media(max-width:760px){.dots{display:none}.prog{width:56vw}.idx{top:auto;bottom:14px;right:14px}}
+.nextb{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:50;border:0;cursor:pointer;background:var(--maroon);color:var(--cream);font-family:'Archivo Black';font-size:12px;letter-spacing:.14em;padding:11px 20px;border-radius:99px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 22px rgba(124,29,46,.35);transition:.2s}
+.nextb:hover{transform:translateX(-50%) scale(1.05)}
+.nextb svg{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+
+/* ---------- deck ---------- */
+#deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{height:100svh;scroll-snap-align:start;position:relative;overflow:hidden}
+.inn{height:100%;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:74px 22px 90px;position:relative;z-index:2}
+.inn::-webkit-scrollbar{display:none}
+
+/* reveal choreography: children start hidden, slide in when slide activates */
+.rv{opacity:0;transform:translateY(46px) rotate(1.2deg);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.slide.active .rv{opacity:1;transform:translateY(0) rotate(0)}
+.rv-l{transform:translateX(-60px)}
+.rv-r{transform:translateX(60px)}
+.rv-p{transform:scale(.6) rotate(-6deg)}
+.slide.active .rv-l,.slide.active .rv-r,.slide.active .rv-p{transform:none}
+
+/* contour background (topographic nod to Wrapped 2026) */
+.contours{position:absolute;inset:-20%;z-index:1;opacity:.5;animation:drift 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-2.5%,2%) rotate(1.6deg)}}
+
+/* type */
+.kick{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--maroon)}
+.giant{font-family:'Archivo Black';line-height:.94;letter-spacing:-.01em}
+.hand{font-family:'Caveat',cursive}
+.marker{font-family:'Permanent Marker',cursive}
+
+/* ---------- slide 1 · intro ---------- */
+.s-intro{background:var(--cream)}
+.s-intro .giant{font-size:clamp(52px,11vw,150px);color:var(--maroon)}
+.s-intro .giant .out{color:transparent;-webkit-text-stroke:2.5px var(--maroon)}
+.polaroid{position:relative;background:#fff;padding:12px 12px 40px;box-shadow:0 14px 34px rgba(34,19,23,.22);transform:rotate(-4deg);width:min(250px,56vw)}
+.polaroid img{width:100%;display:block;filter:saturate(1.05)}
+.polaroid figcaption{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-family:'Caveat';font-size:19px;color:#3c2a2a}
+.polaroid .tape{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:92px;height:26px;background:rgba(226,135,159,.65)}
+.intro-grid{display:flex;align-items:center;gap:clamp(20px,5vw,70px);flex-wrap:wrap;justify-content:center}
+.intro-copy{text-align:left;max-width:640px}
+.intro-copy .kick{display:block;margin-bottom:14px}
+.intro-copy p.lede{margin-top:18px;font-size:clamp(15px,1.6vw,19px);line-height:1.55;max-width:46ch}
+.est{display:inline-block;margin-top:16px;font-family:'Caveat';font-size:22px;color:var(--red);transform:rotate(-2deg)}
+.marquee{position:absolute;bottom:0;left:0;right:0;z-index:3;background:var(--maroon);color:var(--cream);overflow:hidden;padding:10px 0;transform:rotate(0)}
+.marquee .track{display:flex;gap:26px;white-space:nowrap;font-family:'Archivo Black';font-size:13px;letter-spacing:.16em;text-transform:uppercase;animation:mq 20s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- generic slide header ---------- */
+.shead{margin-bottom:26px}
+.shead .kick{display:block;margin-bottom:10px}
+.shead h2{font-family:'Archivo Black';font-size:clamp(30px,5.6vw,64px);line-height:1;color:var(--maroon)}
+.shead h2 i{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--maroon)}
+.shead .sub{margin-top:10px;font-family:'Caveat';font-size:clamp(19px,2.4vw,25px);color:var(--red)}
+
+/* ---------- about ---------- */
+.s-about{background:var(--blush)}
+.about-lead{font-size:clamp(19px,2.8vw,32px);line-height:1.42;font-weight:600;max-width:56ch}
+.about-lead em{font-style:normal;background:linear-gradient(transparent 62%,rgba(226,135,159,.75) 62%);padding:0 2px}
+.pops{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.pop{background:#fff;border:2px solid var(--maroon);border-radius:99px;padding:9px 18px;font-weight:700;font-size:14px;box-shadow:4px 4px 0 var(--maroon);transform:rotate(var(--r,0deg))}
+.about-grid{display:flex;gap:clamp(18px,4vw,54px);align-items:center;flex-wrap:wrap;justify-content:center;max-width:1050px}
+
+/* ---------- numbers ---------- */
+.s-num{background:var(--lilac)}
+.numgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);max-width:980px;width:100%}
+@media(max-width:760px){.numgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.num{background:var(--cream);border:2.5px solid var(--ink);border-radius:22px;padding:clamp(16px,3vw,30px) 12px;box-shadow:6px 6px 0 var(--ink)}
+.num b{display:block;font-family:'Archivo Black';font-size:clamp(34px,6vw,66px);color:var(--maroon);line-height:1}
+.num span{display:block;margin-top:8px;font-size:clamp(11px,1.4vw,14px);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- systems ---------- */
+.s-sys{background:var(--cream)}
+.syslist{width:min(860px,94vw);display:flex;flex-direction:column;gap:9px}
+.sysrow{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);text-align:left;overflow:hidden}
+.sysrow button{all:unset;display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px;cursor:pointer}
+.sysrow .rn{font-family:'Archivo Black';font-size:clamp(20px,3vw,30px);color:transparent;-webkit-text-stroke:1.8px var(--maroon);min-width:40px}
+.sysrow img{width:52px;height:52px;object-fit:contain}
+.sysrow .tt{flex:1}
+.sysrow .tt b{display:block;font-family:'Archivo Black';font-size:clamp(13px,1.9vw,18px);letter-spacing:.01em}
+.sysrow .tt i{font-family:'Caveat';font-size:17px;color:var(--red);font-style:normal}
+.sysrow .plus{font-family:'Archivo Black';color:var(--maroon);font-size:20px}
+.sysdet{max-height:0;transition:max-height .5s cubic-bezier(.22,1,.36,1);padding:0 16px}
+.sysrow.open .sysdet{max-height:260px;padding:0 16px 14px}
+.sysdet p{font-size:13.5px;line-height:1.5;margin:6px 0;text-align:left}
+.sysdet p b{color:var(--maroon);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- on repeat ---------- */
+.s-rep{background:var(--rose2)}
+.replist{width:min(860px,94vw);display:flex;flex-direction:column}
+.reprow{display:flex;align-items:center;gap:clamp(12px,3vw,26px);padding:clamp(10px,2vw,18px) 4px;border-bottom:2.5px solid var(--ink);text-align:left}
+.reprow:last-child{border-bottom:0}
+.reprow .rn{font-family:'Archivo Black';font-size:clamp(30px,5vw,54px);color:var(--maroon);min-width:56px}
+.reprow .tt b{display:block;font-family:'Archivo Black';font-size:clamp(15px,2.4vw,24px)}
+.reprow .tt span{font-family:'Caveat';font-size:clamp(16px,2vw,21px);color:var(--deep)}
+.reprow .arr{margin-left:auto;font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--maroon);white-space:nowrap}
+
+/* ---------- scrubs quote ---------- */
+.s-scrubs{background:var(--maroon);color:var(--cream)}
+.s-scrubs .kick{color:var(--rose2)}
+.s-scrubs .q{font-family:'Archivo Black';font-size:clamp(24px,4.6vw,52px);line-height:1.14;max-width:22ch}
+.s-scrubs .q i{font-style:normal;color:var(--rose)}
+.s-scrubs .cite{margin-top:16px;font-family:'Caveat';font-size:22px;color:var(--rose2)}
+.s-scrubs .statchips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.s-scrubs .chip{border:2px solid var(--rose2);border-radius:99px;padding:9px 18px;font-weight:700;font-size:13.5px}
+.s-scrubs .chip b{font-family:'Archivo Black';color:var(--rose)}
+
+/* ---------- rotations ---------- */
+.s-rot{background:var(--cream2)}
+.rotlist{width:min(880px,94vw);display:flex;flex-direction:column;gap:8px}
+.rotrow{display:flex;align-items:baseline;gap:14px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:11px 16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.rotrow .when{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);min-width:150px}
+.rotrow b{font-family:'Archivo Black';font-size:clamp(13px,1.9vw,17px)}
+.rotrow .where{display:block;font-size:12.5px;opacity:.75}
+@media(max-width:640px){.rotrow{flex-direction:column;gap:2px}.rotrow .when{min-width:0}}
+
+/* ---------- sans pardon ---------- */
+.s-sp{background:var(--deep);color:var(--cream)}
+.s-sp .kick{color:var(--rose2)}
+.s-sp .bigpct{font-family:'Archivo Black';font-size:clamp(80px,19vw,220px);line-height:.95;color:var(--rose);text-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.s-sp .cap{font-size:clamp(14px,2vw,18px);max-width:52ch;line-height:1.5;margin-top:10px}
+.s-sp .cmps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px;max-width:820px}
+.s-sp .cmp{background:rgba(251,243,232,.08);border:1.5px solid rgba(251,243,232,.4);border-radius:16px;padding:10px 16px;font-size:13px;font-weight:600}
+.s-sp .cmp b{font-family:'Archivo Black';color:var(--rose)}
+.s-sp .cause{margin-top:26px;font-family:'Caveat';font-size:clamp(20px,2.6vw,26px);color:var(--rose2)}
+
+/* ---------- eyes ---------- */
+.s-eyes{background:var(--peri)}
+.eyes-grid{display:flex;gap:clamp(14px,3vw,34px);flex-wrap:wrap;justify-content:center;align-items:stretch;max-width:1000px;width:100%}
+.eyescard{flex:1 1 260px;background:var(--cream);border:2.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:18px;text-align:left}
+.eyescard h3{font-family:'Archivo Black';font-size:17px;margin-bottom:10px;color:var(--maroon)}
+.eyescard p{font-size:13.5px;line-height:1.55}
+.eyescard .bk{padding:7px 0;border-bottom:1.5px dashed rgba(34,19,23,.3);font-size:13.5px}
+.eyescard .bk b{font-family:'Archivo Black';font-size:13px}
+.spotembed{border-radius:14px;overflow:hidden;border:2px solid var(--ink)}
+
+/* ---------- notes ---------- */
+.s-notes{background:var(--blush)}
+.notes-row{display:flex;gap:clamp(12px,2.4vw,24px);flex-wrap:wrap;justify-content:center}
+.notecard{width:min(260px,80vw);background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 16px 22px;text-align:left;transform:rotate(var(--r,0deg))}
+.notecard .dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.notecard h4{font-family:'Archivo Black';font-size:15px;margin:8px 0}
+.notecard p{font-size:13px;line-height:1.5}
+.notecard .more{margin-top:10px;font-family:'Caveat';font-size:18px;color:var(--maroon)}
+
+/* ---------- say hi ---------- */
+.s-hi{background:var(--cream)}
+.s-hi .giant{font-size:clamp(44px,9vw,120px);color:var(--maroon)}
+.s-hi .giant .wm{color:var(--red)}
+.hi-rows{margin-top:30px;width:min(560px,92vw);display:flex;flex-direction:column}
+.hirow{display:flex;align-items:center;gap:14px;padding:14px 6px;border-bottom:2.5px solid var(--ink);text-align:left}
+.hirow:first-child{border-top:2.5px solid var(--ink)}
+.hirow .k{font-family:'Archivo Black';font-size:12px;letter-spacing:.14em;background:var(--ink);color:var(--cream);border-radius:8px;padding:6px 10px;min-width:52px;text-align:center}
+.hirow b{font-family:'Archivo Black';font-size:clamp(13px,2vw,17px)}
+.hirow span{margin-left:auto;font-family:'Caveat';font-size:18px;color:var(--red)}
+.hi-cta{display:inline-block;margin-top:30px;background:var(--maroon);color:var(--cream);font-family:'Archivo Black';letter-spacing:.14em;font-size:14px;padding:16px 34px;border-radius:99px;text-decoration:none;box-shadow:0 10px 26px rgba(124,29,46,.4);transform:rotate(-1.5deg)}
+.wm-emoji{font-size:clamp(30px,5vw,48px);display:inline-block;animation:bob 1.6s ease-in-out infinite}
+
+.wavy{display:block;margin:14px auto 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<a class="brand" href="#intro"><span class="star">✦</span><span class="nm">ahmeduneditedd<sup>®</sup></span></a>
+<div class="prog" id="prog"></div>
+<div class="idx"><b id="cur">01</b> / <span id="tot">11</span></div>
+<nav class="dots" id="dots"></nav>
+
+<main id="deck">
+
+<!-- 1 · INTRO -->
+<section class="slide s-intro" id="intro" data-name="Intro">
+ <svg class="contours" viewBox="0 0 800 800" fill="none" stroke="#e2879f" stroke-width="1.4">
+  <path d="M400 120c160 0 280 120 280 280S560 680 400 680 120 560 120 400s120-280 280-280Z"/>
+  <path d="M400 170c135 0 230 100 230 230s-95 230-230 230-230-95-230-230 95-230 230-230Z"/>
+  <path d="M400 220c110 0 180 80 180 180s-70 180-180 180-180-70-180-180 70-180 180-180Z"/>
+  <path d="M400 270c85 0 130 60 130 130s-45 130-130 130-130-45-130-130 45-130 130-130Z"/>
+  <path d="M400 320c60 0 80 35 80 80s-20 80-80 80-80-20-80-80 20-80 80-80Z"/>
+ </svg>
+ <div class="inn">
+  <div class="intro-grid">
+   <figure class="polaroid rv rv-p" style="--d:.15s">
+    <span class="tape"></span>
+    <img src="assets/me-color.jpg" alt="Ahmed Magdy">
+    <figcaption>me, being unedited</figcaption>
+   </figure>
+   <div class="intro-copy">
+    <span class="kick rv" style="--d:.05s">ahmeduneditedd® presents</span>
+    <h1 class="giant rv" style="--d:.18s">AHMED<br><span class="out">WRAPPED</span></h1>
+    <p class="lede rv" style="--d:.34s">One mind, wrapped. Medical student, writer, artist. Medicine, and the things we don't say out loud.</p>
+    <span class="est rv" style="--d:.48s">est November 2004 <span class="wm-emoji">🍉</span></span>
+   </div>
+  </div>
+ </div>
+ <div class="marquee"><div class="track"><span>medicine ✦ the unspoken ✦ through my eyes ✦ ahmeduneditedd ✦ sans pardon ✦ medicine ✦ the unspoken ✦ through my eyes ✦ ahmeduneditedd ✦ sans pardon ✦&nbsp;</span><span>medicine ✦ the unspoken ✦ through my eyes ✦ ahmeduneditedd ✦ sans pardon ✦ medicine ✦ the unspoken ✦ through my eyes ✦ ahmeduneditedd ✦ sans pardon ✦&nbsp;</span></div></div>
+</section>
+
+<!-- 2 · ABOUT -->
+<section class="slide s-about" id="sl2" data-name="About">
+ <svg class="contours" viewBox="0 0 800 800" fill="none" stroke="#7c1d2e" stroke-width="1.2" opacity=".28">
+  <path d="M400 100c170 0 300 130 300 300S570 700 400 700 100 570 100 400s130-300 300-300Z"/>
+  <path d="M400 160c140 0 240 105 240 240s-100 240-240 240-240-100-240-240 100-240 240-240Z"/>
+  <path d="M400 220c110 0 180 80 180 180s-70 180-180 180-180-70-180-180 70-180 180-180Z"/>
+ </svg>
+ <div class="inn">
+  <div class="shead rv"><span class="kick">track 02 · the person</span><h2>ABOUT <i>ME</i></h2></div>
+  <div class="about-grid">
+   <p class="about-lead rv" style="--d:.12s">Medical student driven by <em>curiosity</em>. Committed to inclusive, patient-centered care, drawn to the parts of healthcare that meet <em>human rights, dignity and autonomy</em>.</p>
+   <figure class="polaroid rv rv-p" style="--d:.25s">
+    <span class="tape"></span>
+    <img src="assets/me-bw.jpg" alt="Ahmed, black and white">
+    <figcaption>the unedited version</figcaption>
+   </figure>
+  </div>
+  <div class="pops">
+   <span class="pop rv" style="--d:.34s;--r:-2deg">MBBCh · New Mansoura</span>
+   <span class="pop rv" style="--d:.42s;--r:1.5deg">since Sept 2022</span>
+   <span class="pop rv" style="--d:.5s;--r:-1deg">visual art · writing · raqs sharqi</span>
+   <span class="pop rv" style="--d:.58s;--r:2deg">Arabic · English · Deutsch</span>
+  </div>
+ </div>
+</section>
+
+<!-- 3 · NUMBERS -->
+<section class="slide s-num" id="sl3" data-name="Numbers">
+ <svg class="contours" viewBox="0 0 800 800" fill="none" stroke="#b03026" stroke-width="1.2" opacity=".22">
+  <path d="M400 90c175 0 310 135 310 310S575 710 400 710 90 575 90 400s135-310 310-310Z"/>
+  <path d="M400 155c140 0 245 105 245 245s-105 245-245 245-245-105-245-245 105-245 245-245Z"/>
+  <path d="M400 220c110 0 180 80 180 180s-70 180-180 180-180-70-180-180 70-180 180-180Z"/>
+ </svg>
+ <div class="inn">
+  <div class="shead rv"><span class="kick">track 03 · the receipts</span><h2>YOUR YEAR IN <i>NUMBERS</i></h2><p class="sub">the data story of one med student</p></div>
+  <div class="numgrid">
+   <div class="num rv" style="--d:.15s"><b data-count="9">0</b><span>rotations</span></div>
+   <div class="num rv" style="--d:.24s"><b data-count="5">0</b><span>topics tutored</span></div>
+   <div class="num rv" style="--d:.33s"><b data-count="5">0</b><span>grand rounds &amp; posters</span></div>
+   <div class="num rv" style="--d:.42s"><b data-count="2">0</b><span>studies in progress</span></div>
+   <div class="num rv" style="--d:.51s"><b data-count="100" data-suffix="+">0</b><span>students reached</span></div>
+   <div class="num rv" style="--d:.6s"><b data-count="19">0</b><span>CME hours, one conference</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · SYSTEMS -->
+<section class="slide s-sys" id="sl4" data-name="Top systems">
+ <div class="inn" style="justify-content:flex-start;padding-top:88px">
+  <div class="shead rv"><span class="kick">track 04 · your top genres</span><h2>TOP <i>SYSTEMS</i></h2><p class="sub">seven plates, seven themes. Tap one.</p></div>
+  <div class="syslist">
+   <div class="sysrow rv" style="--d:.12s"><button><span class="rn">1</span><img src="assets/organ-heart.webp" alt=""><span class="tt"><b>Rhythm &amp; Circulation</b><i>"four chambers, one rhythm"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>Infective endocarditis, taught in a Medicine 1 class; antiplatelet therapy in chronic coronary syndrome through a ticagrelor vs clopidogrel study in progress.</p><p><b>Where I met it</b></p><p>Cardiology rotation at Meniet El-Nasr Central Hospital (October 2026): ECG, echo, central line, emergency defibrillation.</p></div></div>
+   <div class="sysrow rv" style="--d:.18s"><button><span class="rn">2</span><img src="assets/organ-lungs.webp" alt=""><span class="tt"><b>Breath &amp; Acute Care</b><i>"the tree that breathes"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>A case of COPD exacerbation with underlying myxedema coma, presented as a Semester 4 grand round.</p><p><b>Where I met it</b></p><p>Chest teaching within Internal Medicine, Basic Life Support (NHCPS, 2023), open chest drain insertion.</p></div></div>
+   <div class="sysrow rv" style="--d:.24s"><button><span class="rn">3</span><img src="assets/organ-brain.webp" alt=""><span class="tt"><b>Mind, Nerves &amp; Signals</b><i>"where the questions start"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>Pediatric brain tumors, peripheral neuropathy (The Hidden Pain), and how little the public knows about multiple sclerosis.</p><p><b>Where I met it</b></p><p>Semester 5 grand round; a risk assessment reaching 100+ students from 10 Egyptian universities; an MS awareness study across Egypt, Jordan and Libya.</p></div></div>
+   <div class="sysrow rv" style="--d:.3s"><button><span class="rn">4</span><img src="assets/organ-kidneys.webp" alt=""><span class="tt"><b>Balance &amp; Quiet Systems</b><i>"quiet, constant work"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>Chronic kidney injury, told through a grand round with a patient and doctor role play.</p><p><b>Where I met it</b></p><p>Semester 5 grand round, considered one of the best in the round. Hypertension and cardio-renal-metabolic workshop, Novartis Egypt, 2025.</p></div></div>
+   <div class="sysrow rv" style="--d:.36s"><button><span class="rn">5</span><img src="assets/organ-endocrine.webp" alt=""><span class="tt"><b>Signals &amp; Chemistry</b><i>"small glands, big effects"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>Posterior pituitary disorders, taught in a Medicine 2 class.</p><p><b>Where I met it</b></p><p>PASID congress (Pan Arab Society for Interventional Endocrinology and Diabetes Technology, 2025).</p></div></div>
+   <div class="sysrow rv" style="--d:.42s"><button><span class="rn">6</span><img src="assets/organ-blood.webp" alt=""><span class="tt"><b>Whole-Body &amp; Resilience</b><i>"the river that carries it all"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>Recent innovations in Hodgkin lymphoma diagnosis, presented as a poster at the university hematology conference (12 June 2023).</p><p><b>Where I met it</b></p><p>Hematology within Internal Medicine and Pediatrics (hematology and BM transplant).</p></div></div>
+   <div class="sysrow rv" style="--d:.48s"><button><span class="rn">7</span><img src="assets/organ-reproductive.webp" alt=""><span class="tt"><b>Autonomy, Birth &amp; Care</b><i>"where autonomy and care meet"</i></span><span class="plus">+</span></button>
+    <div class="sysdet"><p><b>What I learned</b></p><p>Ovarian cancer, taught in a Gynaecology class, and why informed choice in childbirth matters.</p><p><b>Where I met it</b></p><p>Gynaecology and Obstetrics rotation (May to June 2026), the C-section reduction project, Novartis female health workshop.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · ON REPEAT -->
+<section class="slide s-rep" id="sl5" data-name="On repeat">
+ <svg class="contours" viewBox="0 0 800 800" fill="none" stroke="#7c1d2e" stroke-width="1.2" opacity=".25">
+  <path d="M400 110c165 0 290 125 290 290S565 690 400 690 110 565 110 400s125-290 290-290Z"/>
+  <path d="M400 175c130 0 225 100 225 225s-95 225-225 225-225-95-225-225 95-225 225-225Z"/>
+  <path d="M400 240c100 0 160 70 160 160s-60 160-160 160-160-60-160-160 60-160 160-160Z"/>
+ </svg>
+ <div class="inn">
+  <div class="shead rv"><span class="kick">track 05 · your top songs</span><h2>ON <i>REPEAT</i></h2><p class="sub">five topics I prepared and taught as slide decks</p></div>
+  <div class="replist">
+   <div class="reprow rv" style="--d:.14s"><span class="rn">1</span><div class="tt"><b>Venous thromboembolism prophylaxis</b><span>general surgery</span></div><span class="arr">open ↗</span></div>
+   <div class="reprow rv" style="--d:.23s"><span class="rn">2</span><div class="tt"><b>Infective endocarditis</b><span>cardiology</span></div><span class="arr">open ↗</span></div>
+   <div class="reprow rv" style="--d:.32s"><span class="rn">3</span><div class="tt"><b>Pediatric brain tumors</b><span>pediatric neurology</span></div><span class="arr">open ↗</span></div>
+   <div class="reprow rv" style="--d:.41s"><span class="rn">4</span><div class="tt"><b>Understanding ovarian cancer</b><span>gynaecological oncology</span></div><span class="arr">open ↗</span></div>
+   <div class="reprow rv" style="--d:.5s"><span class="rn">5</span><div class="tt"><b>Posterior pituitary disorders</b><span>endocrinology</span></div><span class="arr">open ↗</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 · IN SCRUBS (quote) -->
+<section class="slide s-scrubs" id="sl6" data-name="In Scrubs">
+ <div class="inn">
+  <span class="kick rv">track 06 · field archive</span>
+  <p class="q rv" style="--d:.15s;margin-top:20px">"Welcome to the <i>real world</i>. It sucks. You're gonna <i>love it</i>."</p>
+  <p class="cite rv" style="--d:.3s">said every rotation, ever (and Friends)</p>
+  <div class="statchips">
+   <span class="chip rv" style="--d:.4s"><b>9</b> rotations</span>
+   <span class="chip rv" style="--d:.48s"><b>3</b> hospitals in 2023 alone</span>
+   <span class="chip rv" style="--d:.56s"><b>10</b> weeks of internal medicine</span>
+   <span class="chip rv" style="--d:.64s">logbook on request</span>
+  </div>
+ </div>
+</section>
+
+<!-- 7 · ROTATIONS -->
+<section class="slide s-rot" id="sl7" data-name="Rotations">
+ <div class="inn" style="justify-content:flex-start;padding-top:88px">
+  <div class="shead rv"><span class="kick">track 07 · the journey</span><h2>ROTATIONS, <i>MOST RECENT FIRST</i></h2></div>
+  <div class="rotlist">
+   <div class="rotrow rv" style="--d:.1s"><span class="when">Oct 2026 · 4 wks</span><div><b>Cardiology</b><span class="where">Meniet El-Nasr Central Hospital</span></div></div>
+   <div class="rotrow rv" style="--d:.16s"><span class="when">Aug 2026 · 3 wks</span><div><b>Ophthalmology</b><span class="where">Ophthalmology Center, Mansoura University</span></div></div>
+   <div class="rotrow rv" style="--d:.22s"><span class="when">Jul 2026 · 3 wks</span><div><b>Otorhinolaryngology (ENT)</b><span class="where">ENT Department, Mansoura University</span></div></div>
+   <div class="rotrow rv" style="--d:.28s"><span class="when">May–Jun 2026 · 6 wks</span><div><b>Gynaecology and Obstetrics</b><span class="where">Three specialized medical centers</span></div></div>
+   <div class="rotrow rv" style="--d:.34s"><span class="when">Mar–Apr 2026 · 6 wks</span><div><b>Pediatrics</b><span class="where">Children's Hospital, Mansoura University</span></div></div>
+   <div class="rotrow rv" style="--d:.4s"><span class="when">Nov 2025–Jan 2026 · 10 wks</span><div><b>Internal medicine</b><span class="where">Specialized Medical Hospital, Mansoura</span></div></div>
+   <div class="rotrow rv" style="--d:.46s"><span class="when">Sep–Oct 2025 · 10 wks</span><div><b>General surgery</b><span class="where">Mansoura University, three tertiary centers</span></div></div>
+   <div class="rotrow rv" style="--d:.52s"><span class="when">Jun–Oct 2023</span><div><b>General surgery</b><span class="where">Sherbin Central Hospital, Dakahlia</span></div></div>
+   <div class="rotrow rv" style="--d:.58s"><span class="when">Jun–Aug 2023</span><div><b>Emergency medicine and outpatient care</b><span class="where">Hawary Nile Hospital, Sherbin</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 · SANS PARDON -->
+<section class="slide s-sp" id="sl8" data-name="Sans Pardon">
+ <div class="inn">
+  <span class="kick rv">track 08 · the cause</span>
+  <div class="bigpct rv rv-p" style="--d:.15s" id="pct">0%</div>
+  <p class="cap rv" style="--d:.3s">C-section rate in Egypt, 2021, up from 51.8% in 2014 and 27.6% in 2008. Birth is a medical event, and a moment of autonomy and dignity.</p>
+  <div class="cmps">
+   <span class="cmp rv" style="--d:.42s">Movember · <b>358</b> avg reach</span>
+   <span class="cmp rv" style="--d:.5s">Sexual Assault Awareness · <b>302</b> avg reach</span>
+   <span class="cmp rv" style="--d:.58s">Women and War · <b>293</b> avg reach</span>
+   <span class="cmp rv" style="--d:.66s">GBV session, 1st LGA</span>
+  </div>
+  <p class="cause rv" style="--d:.76s">"You literally mastered the topic.", Prof. Hend Abo Elatta · Eliminating FGM in Egypt. My cause.</p>
+ </div>
+</section>
+
+<!-- 9 · THROUGH MY EYES -->
+<section class="slide s-eyes" id="sl9" data-name="Through My Eyes">
+ <div class="inn">
+  <div class="shead rv"><span class="kick">track 09 · beyond medicine</span><h2>THROUGH MY <i>EYES</i></h2></div>
+  <div class="eyes-grid">
+   <div class="eyescard rv rv-l" style="--d:.15s"><h3>THE SHELF</h3>
+    <div class="bk"><b>[Book title]</b>, [Author]</div>
+    <div class="bk"><b>[Book title]</b>, [Author]</div>
+    <div class="bk"><b>[Book title]</b>, [Author]</div>
+    <p style="margin-top:10px">Books I keep going back to.</p>
+   </div>
+   <div class="eyescard rv" style="--d:.28s"><h3>ON REPEAT</h3>
+    <div class="spotembed"><iframe title="Spotify playlist" src="https://open.spotify.com/embed/playlist/2If74o7btuzJJaXY9CCAvr?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+    <p style="margin-top:10px">The actual playlist. Obviously.</p>
+   </div>
+   <div class="eyescard rv rv-r" style="--d:.41s"><h3>DANCE</h3>
+    <p><b>Raqs sharqi.</b> Egyptian dance, also known as belly dance. [Two or three sentences about what it gives you: strength, joy, story, home.]</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 · NOTES -->
+<section class="slide s-notes" id="sl10" data-name="Notes">
+ <div class="inn">
+  <div class="shead rv"><span class="kick">track 10 · on paper</span><h2>NOTES</h2><p class="sub">short pieces, whenever I write</p></div>
+  <div class="notes-row">
+   <article class="notecard rv" style="--d:.16s;--r:-2deg"><span class="dt">[Date]</span><h4>[A short piece about something you saw or learned]</h4><p>[Write a few lines here. Notes are short, honest and never include patient details.]</p><div class="more">keep reading ↓</div></article>
+   <article class="notecard rv" style="--d:.28s;--r:1.5deg"><span class="dt">[Date]</span><h4>[Something you wish people said out loud]</h4><p>[Write a few lines here.]</p><div class="more">keep reading ↓</div></article>
+   <article class="notecard rv" style="--d:.4s;--r:-1deg"><span class="dt">[Date]</span><h4>[A thought from a rotation, kept general]</h4><p>[Write a few lines here.]</p><div class="more">keep reading ↓</div></article>
+  </div>
+ </div>
+</section>
+
+<!-- 11 · SAY HI -->
+<section class="slide s-hi" id="sl11" data-name="Say hi">
+ <svg class="contours" viewBox="0 0 800 800" fill="none" stroke="#e2879f" stroke-width="1.4">
+  <path d="M400 120c160 0 280 120 280 280S560 680 400 680 120 560 120 400s120-280 280-280Z"/>
+  <path d="M400 170c135 0 230 100 230 230s-95 230-230 230-230-95-230-230 95-230 230-230Z"/>
+  <path d="M400 220c110 0 180 80 180 180s-70 180-180 180-180-70-180-180 70-180 180-180Z"/>
+  <path d="M400 270c85 0 130 60 130 130s-45 130-130 130-130-45-130-130 45-130 130-130Z"/>
+ </svg>
+ <div class="inn">
+  <span class="kick rv">final track · the outro</span>
+  <h2 class="giant rv" style="--d:.14s;margin-top:16px">THANKS FOR<br><span class="wm">LISTENING</span> <span class="wm-emoji">🍉</span></h2>
+  <div class="hi-rows">
+   <div class="hirow rv" style="--d:.3s"><span class="k">@</span><b>[you@email.com]</b><span>email, always read</span></div>
+   <div class="hirow rv" style="--d:.38s"><span class="k">IG</span><b>[@handle]</b><span>day to day, in pictures</span></div>
+   <div class="hirow rv" style="--d:.46s"><span class="k">LI</span><b>[/handle]</b><span>the formal trail</span></div>
+  </div>
+  <a class="hi-cta rv" style="--d:.58s" href="#" onclick="return false">SAY HI ↗</a>
+  <p class="hand rv" style="--d:.68s;margin-top:18px;font-size:19px;color:var(--red)">e-logbook and full portfolio on request</p>
+ </div>
+</section>
+
+</main>
+
+<button class="nextb" id="nextb">NEXT <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></button>
+
+<script>
+(function(){
+ var deck=document.getElementById('deck'),
+     slides=[].slice.call(document.querySelectorAll('.slide')),
+     prog=document.getElementById('prog'),
+     dots=document.getElementById('dots'),
+     cur=document.getElementById('cur'),
+     nextb=document.getElementById('nextb'),
+     current=0;
+
+ document.getElementById('tot').textContent=String(slides.length).padStart(2,'0');
+
+ slides.forEach(function(s,i){
+  var p=document.createElement('i');p.appendChild(document.createElement('b'));
+  p.addEventListener('click',function(){go(i)});prog.appendChild(p);
+  var d=document.createElement('button');var lbl=document.createElement('span');
+  lbl.textContent=s.dataset.name;d.appendChild(lbl);
+  d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+ });
+ var segs=[].slice.call(prog.children), dbtns=[].slice.call(dots.children);
+
+ function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[i].scrollIntoView({behavior:'smooth'});
+ }
+ nextb.addEventListener('click',function(){go(current+1)});
+
+ document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(current+1)}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(current-1)}
+  if(e.key==='Home'){e.preventDefault();go(0)}
+  if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+ });
+
+ function animateCounters(slide){
+  slide.querySelectorAll('[data-count]').forEach(function(el){
+   if(el.dataset.done)return;el.dataset.done='1';
+   var target=+el.dataset.count,suf=el.dataset.suffix||'',t0=null;
+   function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)}
+   requestAnimationFrame(step);
+  });
+  var pct=slide.querySelector('#pct');
+  if(pct&&!pct.dataset.done){pct.dataset.done='1';
+   var t0=null;
+   function ps(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600);pct.textContent=(72.2*(1-Math.pow(1-p,3))).toFixed(1)+'%';if(p<1)requestAnimationFrame(ps)}
+   requestAnimationFrame(ps);
+  }
+ }
+
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+   if(en.isIntersecting){
+    var i=slides.indexOf(en.target);current=i;
+    en.target.classList.add('active');
+    segs.forEach(function(sg,j){sg.classList.toggle('done',j<i);sg.classList.toggle('on',j===i)});
+    dbtns.forEach(function(db,j){db.classList.toggle('on',j===i)});
+    cur.textContent=String(i+1).padStart(2,'0');
+    nextb.style.display=(i===slides.length-1)?'none':'flex';
+    animateCounters(en.target);
+   }else{en.target.classList.remove('active')}
+  });
+ },{root:deck,threshold:.55});
+ slides.forEach(function(s){io.observe(s)});
+
+ document.querySelectorAll('.sysrow > button').forEach(function(b){
+  b.addEventListener('click',function(){
+   var row=b.parentElement,was=row.classList.contains('open');
+   row.parentElement.querySelectorAll('.sysrow').forEach(function(r){r.classList.remove('open')});
+   if(!was)row.classList.add('open');
+  });
+ });
+})();
+</script>
+</body></html>
