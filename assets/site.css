@@ -725,6 +725,8 @@ body.pg-home .hero-o .name{color:#b84a68}
 .stat-callout.in .sc-n--big{animation-delay:.14s}
 .stat-callout.in .sc-arrow{animation:scArrow .6s ease both .06s,scNudge 3.6s ease-in-out 1.1s infinite}
 .stat-callout.in .sc-cap{animation:scCap .9s ease both .32s}
+.stat-callout .sc-src{flex:1 1 100%;margin:7px 0 0;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(12.5px,1.2vw,14.5px);line-height:1.35;color:rgba(34,29,24,.42)}
+.stat-callout.in .sc-src{animation:scCap 1s ease both .5s}
 @keyframes scNum{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes scArrow{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @keyframes scNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
