@@ -550,3 +550,95 @@ body.pg-home .hero-o .name{color:#b84a68}
  .hero-o .s3{left:14%;bottom:6%;font-size:20px}
  .hero-o .polaroid figcaption{font-size:13.5px}
 }
+
+/* ===== Dec 26 round 3: travelling name above and below the photo, photo left, bigger pins, about sparks ===== */
+/* pins a touch bigger (files stay untouched, only the display size changes) */
+.about-copy .pin-a{width:clamp(150px,38%,215px);margin:10px 0 14px 20px}
+.fair-warn .pin-b{width:clamp(150px,19vw,205px)}
+
+/* home hero: the name travels above and below the photo, photo on the left */
+.hero-name{flex-direction:column;align-items:stretch;justify-content:center;
+ min-height:88vh;padding:4vh 0 4.5vh}
+.hero-name .nmline{position:relative;z-index:3;display:flex;width:112%;margin-left:-6%;overflow:hidden}
+.hero-name .nmtrack{display:flex;width:max-content;animation:mq 52s linear infinite}
+.hero-name .nm-bot .nmtrack{animation-duration:44s}
+.hero-name .c{display:inline-flex;gap:.3em;padding-right:.42em;
+ font-family:'Permanent Marker',cursive;font-size:clamp(44px,5.4vw,86px);line-height:1.04;
+ letter-spacing:-.005em;color:var(--ink);white-space:nowrap}
+.hero-name .c i{font-style:normal}
+.hero-name .nm-top{transform:rotate(-1.3deg)}
+.hero-name .nm-bot{transform:rotate(1.1deg);margin-top:2.6vh}
+.hero-name .polaroid{width:clamp(200px,19vw,285px);max-width:none;margin:2.4vh 0 2.4vh clamp(20px,7vw,120px);z-index:2}
+.hero-name .polaroid figcaption{font-size:13.5px}
+.hero-name .cr-o{display:block;left:33%;top:31%;width:min(60%,570px);z-index:1;transform:rotate(-2deg)}
+.hero-name .cap{left:auto;right:4%;text-align:right;opacity:.8}
+.hero-name .c1{top:35%;bottom:auto}
+.hero-name .c2{top:48%;bottom:auto}
+.hero-name .d1{left:auto;right:10%;top:25%;width:34px}
+.hero-name .d2{left:auto;right:29%;top:49%;width:36px}
+.hero-name .d3{left:auto;right:6%;bottom:17%;width:76px}
+.hero-name .d4{left:auto;right:41%;bottom:27%;width:22px}
+.hero-name .s1{left:auto;right:7%;top:37%}
+.hero-name .s2{left:auto;right:45%;top:17%;font-size:14px}
+.hero-name .s3{left:37%;bottom:9%;font-size:22px}
+
+/* about page background: soft drifting wash, doodles, sparks */
+.pg-about main{position:relative}
+.pg-about .bgx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.pg-about .bgx::before{content:"";position:absolute;inset:-14%;
+ background:radial-gradient(52% 30% at 8% 4%,rgba(226,135,159,.22),transparent 62%),
+ radial-gradient(46% 26% at 92% 20%,rgba(246,223,228,.75),transparent 62%),
+ radial-gradient(44% 24% at 4% 62%,rgba(226,135,159,.13),transparent 60%),
+ radial-gradient(40% 22% at 96% 84%,rgba(246,223,228,.6),transparent 60%);
+ animation:bgdrift 34s ease-in-out infinite alternate}
+@keyframes bgdrift{from{transform:translate3d(-1.4%,-1%,0) scale(1)}to{transform:translate3d(1.4%,1.4%,0) scale(1.07)}}
+.pg-about .bgx .sp{font-size:24px;opacity:.62;animation:tw 5.2s ease-in-out infinite}
+.pg-about .bgx .sp:nth-child(2n){color:var(--spark2);animation-duration:6.6s;animation-delay:-1.4s}
+.pg-about .bgx .sp:nth-child(3n){font-size:17px;opacity:.5;animation-duration:8.2s;animation-delay:-2.6s}
+.pg-about .bgx .sp:nth-child(1){left:1.4%;top:3%}
+.pg-about .bgx .sp:nth-child(2){right:1.4%;top:9%}
+.pg-about .bgx .sp:nth-child(3){left:2%;top:21%}
+.pg-about .bgx .sp:nth-child(4){right:2%;top:33%}
+.pg-about .bgx .sp:nth-child(5){left:1.4%;top:45%}
+.pg-about .bgx .sp:nth-child(6){right:1.4%;top:57%}
+.pg-about .bgx .sp:nth-child(7){left:2%;top:68%}
+.pg-about .bgx .sp:nth-child(8){right:2%;top:79%}
+.pg-about .bgx .sp:nth-child(9){left:1.4%;top:89%}
+.pg-about .bgx .sp:nth-child(10){right:1.4%;top:96%}
+.pg-about .bgx .do{position:absolute;opacity:.45;animation:vfloat 10s ease-in-out infinite alternate}
+.pg-about .bgx .o1{right:4%;top:16%;width:30px}
+.pg-about .bgx .o2{left:3%;top:52%;width:34px;--r:-8deg;animation-duration:12s}
+.pg-about .bgx .o3{right:5%;bottom:7%;width:70px}
+.pg-about .wrap{position:relative;z-index:1}
+
+@media(max-width:860px){
+ /* phone: one word above, one below, standing still, crayon behind the photo */
+ .hero-name{justify-content:center;min-height:0;padding:8vh 0 9vh;text-align:center}
+ .hero-name .nmline{width:100%;margin-left:0;justify-content:center}
+ .hero-name .nmtrack{animation:none;transform:none;width:auto}
+ .hero-name .nmline .c:nth-child(n+2){display:none}
+ .hero-name .c{padding-right:0;font-size:clamp(54px,24vw,120px)}
+ .hero-name .nm-top .c i + i{display:none}
+ .hero-name .nm-bot .c i:first-child{display:none}
+ .hero-name .nm-bot{margin-top:0}
+ .hero-name .polaroid{width:min(280px,62vw);margin:3.2vh auto 0}
+ .hero-name .polaroid figcaption{font-size:13.5px}
+ .hero-name .cr-o{left:50%;transform:translateX(-50%) rotate(-1.5deg);top:27%;width:98%}
+ .hero-name .cap,.hero-name .doodle{display:none}
+ .hero-name .s1{left:6%;right:auto;top:13%}
+ .hero-name .s2{left:85%;right:auto;top:8%}
+ .hero-name .s3{left:11%;right:auto;bottom:5%;font-size:20px}
+ .about-copy .pin-a{width:140px;margin:4px 0 10px 14px}
+ .fair-warn .pin-b{width:140px}
+ .pg-about .bgx .sp{font-size:15px;opacity:.55}
+ .pg-about .bgx .sp:nth-child(3n){font-size:13px}
+ .pg-about .bgx .o1{width:22px;right:3%}
+ .pg-about .bgx .o2{width:24px;left:2%}
+ .pg-about .bgx .o3{width:48px;right:3%}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .hero-name .nmtrack{animation:none}
+ .hero-name .cr-o .draw{stroke-dashoffset:0;animation:none}
+ .pg-about .bgx::before{animation:none}
+}
