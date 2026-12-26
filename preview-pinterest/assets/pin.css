@@ -206,6 +206,7 @@ main{max-width:1320px;margin:0 auto;padding:0 clamp(13px,3vw,30px) 60px}
 }
 .pin-quote em{color:var(--rust)}
 .pin--dark .pin-quote em{color:var(--butter)}
+.pin--stat{min-height:96px}
 .pin-big{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,5vw,46px);line-height:1;letter-spacing:-.02em}
 
 /* list pins */
