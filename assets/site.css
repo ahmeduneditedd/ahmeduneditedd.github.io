@@ -522,3 +522,31 @@ body.pg-home .hero-o .name{color:#b84a68}
  .nav nav{gap:9px 14px}
  .nav nav a{font-size:13.5px}
 }
+
+/* ===== Dec 26 round 2: about rewrite, pins, footer, hero sparks ===== */
+.hero-o .polaroid figcaption{font-size:clamp(15px,1.15vw,17px);line-height:1.4;letter-spacing:.01em}
+.hero-o .sp{font-size:19px}
+.hero-o .s1{left:9%;top:26%}
+.hero-o .s2{left:57%;top:13%;font-size:14px;animation-delay:-1.7s}
+.hero-o .s3{left:33%;bottom:13%;font-size:25px;animation-delay:-2.9s;color:var(--pink)}
+.about-lead{align-items:start}
+.about-copy{display:flow-root}
+.about-lead .about-hi{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin-bottom:16px;transform:rotate(-.8deg)}
+.about-copy p{font-size:clamp(15px,1.1vw,16.5px);line-height:1.85;color:var(--muted);margin-top:13px}
+.about-copy p.about-mid{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(21px,2.2vw,27px);line-height:1.35;color:var(--ink);margin-top:24px}
+.about-copy p.about-aside{font-family:'Permanent Marker',cursive;font-size:14px;color:var(--red);transform:rotate(-1.4deg);margin-top:6px}
+.pin{position:relative;margin:0;background:var(--card);padding:8px 8px 9px;box-shadow:6px 6px var(--shadow);transition:transform .35s}
+.pin img{display:block;width:100%;height:auto}
+.pin:hover{transform:rotate(-1.6deg) scale(1.02)}
+.about-copy .pin-a{float:right;width:clamp(120px,31%,170px);margin:8px 0 12px 18px;transform:rotate(2.2deg)}
+.fair-warn .fw-row{display:flex;align-items:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+.fair-warn .fw-line{flex:0 1 auto;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(22px,2.6vw,33px);line-height:1.35;color:var(--ink);max-width:34ch}
+.fair-warn .pin-b{flex:0 0 auto;width:clamp(120px,15vw,168px);transform:rotate(-2.4deg)}
+@media(max-width:860px){
+ .about-copy .pin-a{width:116px;margin:4px 0 8px 14px}
+ .fair-warn .pin-b{width:112px}
+ .hero-o .s1{left:7%;top:17%}
+ .hero-o .s2{left:80%;top:11%}
+ .hero-o .s3{left:14%;bottom:6%;font-size:20px}
+ .hero-o .polaroid figcaption{font-size:13.5px}
+}
