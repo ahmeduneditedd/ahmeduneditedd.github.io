@@ -551,14 +551,19 @@ body.pg-home .hero-o .name{color:#b84a68}
  .hero-o .polaroid figcaption{font-size:13.5px}
 }
 
-/* ===== Dec 26 round 3: travelling name above and below the photo, photo left, bigger pins, about sparks ===== */
-/* pins a touch bigger (files stay untouched, only the display size changes) */
-.about-copy .pin-a{width:clamp(150px,38%,215px);margin:10px 0 14px 20px}
-.fair-warn .pin-b{width:clamp(150px,19vw,205px)}
+/* ===== Dec 26 round 4: faint wall + one name above the photo on desktop, bigger pins, about sparks ===== */
+/* pins bigger; the Fair warning pin much bigger since there is room beside the line */
+.about-copy .pin-a{width:clamp(170px,44%,255px);margin:10px 0 14px 22px}
+.fair-warn .pin-b{width:clamp(200px,30vw,340px)}
 
-/* home hero: the name travels above and below the photo, photo on the left */
+/* ---------- desktop hero: wall behind, one solid name above the photo ---------- */
 .hero-name{flex-direction:column;align-items:stretch;justify-content:center;
- min-height:88vh;padding:4vh 0 4.5vh}
+ min-height:88vh;padding:5vh 0 5vh}
+.hero-name .namewall{display:flex;font-size:clamp(36px,6.6vw,104px);line-height:1.22;opacity:.8}
+.hero-name .namewall .l1,.hero-name .namewall .l5{-webkit-text-stroke:1.5px rgba(176,48,38,.16)}
+.hero-name .namewall .l2{-webkit-text-stroke:1.3px rgba(226,135,159,.42)}
+.hero-name .namewall .l3{color:rgba(184,74,104,.12)}
+.hero-name .namewall .l4{-webkit-text-stroke:1.2px rgba(176,48,38,.13)}
 .hero-name .nmline{position:relative;z-index:3;display:flex;width:112%;margin-left:-6%;overflow:hidden}
 .hero-name .nmtrack{display:flex;width:max-content;animation:mq 52s linear infinite}
 .hero-name .nm-bot .nmtrack{animation-duration:44s}
@@ -568,21 +573,29 @@ body.pg-home .hero-o .name{color:#b84a68}
 .hero-name .c i{font-style:normal}
 .hero-name .nm-top{transform:rotate(-1.3deg)}
 .hero-name .nm-bot{transform:rotate(1.1deg);margin-top:2.6vh}
-.hero-name .polaroid{width:clamp(200px,19vw,285px);max-width:none;margin:2.4vh 0 2.4vh clamp(20px,7vw,120px);z-index:2}
+/* desktop: the travelling lines are replaced by the wall + one name */
+.hero-name .nmline{display:none}
+.hero-name .nm-solo{position:relative;z-index:3;margin:0 0 2.2vh;padding-left:clamp(20px,7vw,120px);
+ font-size:clamp(44px,5.6vw,90px);line-height:.96;white-space:nowrap;color:var(--ink);transform:rotate(-1.4deg)}
+.hero-name .nm-solo .L{display:inline-block;animation:nml .72s cubic-bezier(.2,.9,.3,1.3) both;
+ animation-delay:calc(var(--i,0)*.07s)}
+.hero-name .nm-solo .L:hover{transform:rotate(7deg) translateY(-6px);color:var(--red)}
+@keyframes nml{from{opacity:0;transform:translateY(22px) rotate(-9deg)}to{opacity:1;transform:none}}
+.hero-name .polaroid{width:clamp(220px,20vw,300px);max-width:none;margin:0 0 0 clamp(20px,7vw,120px);z-index:2}
 .hero-name .polaroid figcaption{font-size:13.5px}
-.hero-name .cr-o{display:block;left:33%;top:31%;width:min(60%,570px);z-index:1;transform:rotate(-2deg)}
+.hero-name .cr-o{display:block;left:33%;top:26%;width:min(58%,560px);z-index:1;transform:rotate(-2deg)}
 .hero-name .cap{left:auto;right:4%;text-align:right;opacity:.8}
-.hero-name .c1{top:35%;bottom:auto}
-.hero-name .c2{top:48%;bottom:auto}
-.hero-name .d1{left:auto;right:10%;top:25%;width:34px}
-.hero-name .d2{left:auto;right:29%;top:49%;width:36px}
-.hero-name .d3{left:auto;right:6%;bottom:17%;width:76px}
-.hero-name .d4{left:auto;right:41%;bottom:27%;width:22px}
-.hero-name .s1{left:auto;right:7%;top:37%}
-.hero-name .s2{left:auto;right:45%;top:17%;font-size:14px}
-.hero-name .s3{left:37%;bottom:9%;font-size:22px}
+.hero-name .c1{top:31%;bottom:auto}
+.hero-name .c2{top:44%;bottom:auto}
+.hero-name .d1{left:auto;right:10%;top:22%;width:34px}
+.hero-name .d2{left:auto;right:29%;top:47%;width:36px}
+.hero-name .d3{left:auto;right:6%;bottom:16%;width:76px}
+.hero-name .d4{left:auto;right:41%;bottom:24%;width:22px}
+.hero-name .s1{left:auto;right:7%;top:35%}
+.hero-name .s2{left:auto;right:45%;top:14%;font-size:14px}
+.hero-name .s3{left:37%;bottom:8%;font-size:22px}
 
-/* about page background: soft drifting wash, doodles, sparks */
+/* ---------- about page background: soft drifting wash, doodles, sparks ---------- */
 .pg-about main{position:relative}
 .pg-about .bgx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .pg-about .bgx::before{content:"";position:absolute;inset:-14%;
@@ -611,10 +624,11 @@ body.pg-home .hero-o .name{color:#b84a68}
 .pg-about .bgx .o3{right:5%;bottom:7%;width:70px}
 .pg-about .wrap{position:relative;z-index:1}
 
+/* ---------- phone: exactly as he approved it, do not touch ---------- */
 @media(max-width:860px){
- /* phone: one word above, one below, standing still, crayon behind the photo */
  .hero-name{justify-content:center;min-height:0;padding:8vh 0 9vh;text-align:center}
- .hero-name .nmline{width:100%;margin-left:0;justify-content:center}
+ .hero-name .namewall,.hero-name .nm-solo{display:none}
+ .hero-name .nmline{display:flex;width:100%;margin-left:0;justify-content:center}
  .hero-name .nmtrack{animation:none;transform:none;width:auto}
  .hero-name .nmline .c:nth-child(n+2){display:none}
  .hero-name .c{padding-right:0;font-size:clamp(54px,24vw,120px)}
@@ -622,14 +636,11 @@ body.pg-home .hero-o .name{color:#b84a68}
  .hero-name .nm-bot .c i:first-child{display:none}
  .hero-name .nm-bot{margin-top:0}
  .hero-name .polaroid{width:min(280px,62vw);margin:3.2vh auto 0}
- .hero-name .polaroid figcaption{font-size:13.5px}
  .hero-name .cr-o{left:50%;transform:translateX(-50%) rotate(-1.5deg);top:27%;width:98%}
  .hero-name .cap,.hero-name .doodle{display:none}
  .hero-name .s1{left:6%;right:auto;top:13%}
  .hero-name .s2{left:85%;right:auto;top:8%}
  .hero-name .s3{left:11%;right:auto;bottom:5%;font-size:20px}
- .about-copy .pin-a{width:140px;margin:4px 0 10px 14px}
- .fair-warn .pin-b{width:140px}
  .pg-about .bgx .sp{font-size:15px;opacity:.55}
  .pg-about .bgx .sp:nth-child(3n){font-size:13px}
  .pg-about .bgx .o1{width:22px;right:3%}
@@ -637,18 +648,38 @@ body.pg-home .hero-o .name{color:#b84a68}
  .pg-about .bgx .o3{width:48px;right:3%}
 }
 
+/* short screens: keep the name and the photo inside the fold */
+@media(min-width:861px) and (max-height:840px){
+ .hero-name{min-height:0;padding:3vh 0 3.5vh}
+ .hero-name .nm-solo{font-size:clamp(40px,4.8vw,74px);margin-bottom:1.8vh}
+ .hero-name .polaroid{width:clamp(180px,17vw,245px)}
+ .hero-name .c1{top:29%}
+ .hero-name .c2{top:43%}
+ .hero-name .cr-o{top:22%}
+}
+
 @media(prefers-reduced-motion:reduce){
- .hero-name .nmtrack{animation:none}
+ .hero-name .nm-solo .L{animation:none}
  .hero-name .cr-o .draw{stroke-dashoffset:0;animation:none}
  .pg-about .bgx::before{animation:none}
 }
 
-/* short screens: keep both name lines inside the fold */
-@media(min-width:861px) and (max-height:840px){
- .hero-name{min-height:0;padding:3vh 0 3.5vh}
- .hero-name .c{font-size:clamp(38px,4.6vw,72px)}
- .hero-name .polaroid{width:clamp(170px,16vw,235px);margin:2vh 0 2vh clamp(18px,6vw,100px)}
- .hero-name .c1{top:31%}
- .hero-name .c2{top:46%}
- .hero-name .cr-o{top:27%}
+/* ===== closing bridge: Arabic on its own line, right to left ===== */
+.bridge-ar{max-width:62ch;margin:6px auto 2vh;text-align:right;direction:rtl;unicode-bidi:isolate;
+ font-family:'Caveat','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;font-weight:700;
+ font-size:clamp(20px,2.4vw,25px);line-height:1.95;color:var(--ink)}
+.bridge-ar a{color:var(--red);text-decoration:underline wavy var(--red) 1.6px;text-underline-offset:5px;
+ display:inline-block;transition:transform .25s}
+.bridge-ar a:hover{transform:rotate(-1.5deg) scale(1.05)}
+@media(max-width:860px){.bridge-ar{text-align:center;margin-top:10px}}
+
+/* ===== Dec 26 round 5: honest lines bigger, label standing clear of the line ===== */
+.hl-row{grid-template-columns:minmax(150px,215px) 1fr;gap:10px clamp(28px,4.5vw,70px);
+ padding:clamp(22px,3vw,34px) 4px;align-items:start}
+.hl-k{font-size:clamp(21px,2.4vw,28px);line-height:1.15;letter-spacing:.01em}
+.hl-v{font-size:clamp(19px,1.5vw,22px);line-height:1.62;max-width:54ch}
+@media(max-width:860px){
+ .hl-row{grid-template-columns:1fr;gap:9px;padding:22px 2px}
+ .hl-k{font-size:21px}
+ .hl-v{font-size:18.5px;line-height:1.62;max-width:100%}
 }
