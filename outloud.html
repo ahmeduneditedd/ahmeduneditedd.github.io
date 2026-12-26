@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Community &amp; Volunteering &middot; ahmeduneditedd</title>
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=15">
 </head>
 <body class="pg-outloud">
 <header class="nav">
@@ -21,7 +21,7 @@
 <!-- project 1 -->
 <section class="sect proj" id="project-1">
  <span class="proj-kick">the first one</span>
- <h2 class="proj-title">Reducing unnecessary C-section rates: awareness and obstetric violence awareness</h2>
+ <h2 class="proj-title">Reducing unnecessary C-section rates, and speaking up about obstetric violence</h2>
  <p class="proj-meta"><span class="proj-tag">project lead</span></p>
 
  <div class="proj-lead">
@@ -56,7 +56,7 @@
     </div>
     <button class="ig-arrow next" type="button" aria-label="Next slide">&#8250;</button>
    </div>
-   <figcaption class="ig-cap">our Instagram campaign on the myths around vaginal delivery</figcaption>
+   <figcaption class="ig-cap">our campaign on the myths around vaginal delivery</figcaption>
   </figure>
  </div>
 
@@ -69,8 +69,8 @@
 
  <div class="info-block" id="infographic">
   <div class="info-text">
-   <p>in addition to an infographic on obstetric violence built from real women&rsquo;s testimonials. Not statistics about women. Highlighting the ongoing experience and violence that shape their perspective and decisions.</p>
-   <blockquote class="proj-quote">Women, talking.</blockquote>
+   <span class="info-ghost" aria-hidden="true">women, talking</span>
+   <p>we also built an infographic on obstetric violence out of real women&rsquo;s testimonials. not statistics about women: the experience and the violence that shape their perspective and decisions.</p>
    <p class="info-hint">tap either page to open it full size</p>
   </div>
   <div class="info-pages">
@@ -84,7 +84,7 @@
  </div>
 
  <div class="proj-ws" id="workshops">
-  <p>in addition to proposed workshops on shaping tomorrow&rsquo;s obstetric practice and antenatal workshops, targeting healthcare providers and pregnant women.</p>
+  <p>we also proposed two workshops, one for healthcare providers and one for pregnant women.</p>
   <div class="ws-grid">
    <div class="ws"><b>Shaping Tomorrow&rsquo;s Obstetric Practice</b><span>for healthcare providers</span></div>
    <div class="ws"><b>Antenatal Workshops</b><span>for pregnant women</span></div>
@@ -97,17 +97,19 @@
 </section>
 <!-- project 2 goes here: copy the section above, give it id="project-2" -->
 
+<hr class="fhr anim">
 <section class="sect"><h2>Campaigns, <i>as posts</i></h2><div class="grid2"><div class="band" style="--i:0"><span class="k">Online campaign with the SCOPH committee</span><h3>Movember</h3><p>Male mental, physical and sexual health.</p>
- <p class='cmp-stat'><b>358</b> average reach per post, in accounts.</p></div>
+ <p class='cmp-stat'><b>358</b> accounts reached per post, on average.</p></div>
 <div class="band alt" style="--i:1"><span class="k">Online campaign</span><h3>Sexual Assault Awareness</h3><p>Evidence-based, respectful awareness for survivors and allies.</p>
- <p class='cmp-stat'><b>302</b> average reach per post, in accounts.</p></div>
-<div class="band" style="--i:2"><span class="k">International Women&rsquo;s Day, with the SCORP committee</span><h3>Women and War</h3><p>We highlighted the struggles and resilience of women in conflict zones, using storytelling and personal testimonies.</p>
- <p class='cmp-stat'><b>293</b> average reach per post, in accounts.</p></div>
+ <p class='cmp-stat'><b>302</b> accounts reached per post, on average.</p></div>
+<div class="band" style="--i:2"><span class="k">International Women&rsquo;s Day, with the SCORP committee</span><h3>Women and War</h3><p>We highlighted the struggles and resilience of women in conflict zones, through storytelling and personal testimonies.</p>
+ <p class='cmp-stat'><b>293</b> accounts reached per post, on average.</p></div>
 <div class="band alt" style="--i:3"><span class="k">1st Local General Assembly, NMSSA</span><h3>GBV session</h3><p>A session on gender-based violence at the first Local General Assembly.</p>
  </div></div></section>
 
+<hr class="fhr anim">
 <section class="sect"><h2>Leadership <i>and volunteering</i></h2><div class="flow"><div class="frow"><span class="when">2023 to 2024</span><div class="fx"><b>LORA of SCORA</b><p>NMSSA, New Mansoura.</p></div></div><hr class="fhr"><div class="frow"><span class="when">1st GA</span><div class="fx"><b>National General Assembly (NGUMA)</b><p>Attended the SCORA sessions on sexual health and rights.</p></div></div><hr class="fhr"><div class="frow"><span class="when">6 to 8 November 2026</span><div class="fx"><b>Volunteer, Global Entrepreneurship Festival</b></div></div></div></section>
-<p class="closing">Eliminating FGM in Egypt. My cause. [Replace or add a line that is yours.]</p></div></main>
+<p class="closing">Eliminating FGM in Egypt. My cause.</p></div></main>
 <footer class="foot">Ahmed Magdy <span class="dot">&middot;</span> last updated 26 December 2026</footer>
 <script>
 (function(){
@@ -130,6 +132,28 @@
   if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
   if(Math.abs(dx)>34){show(i+(dx<0?1:-1));}
  },{passive:true});
+ var sc=document.querySelector('.stat-callout');
+ if(sc){
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(function(es,o){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});
+   },{threshold:.45}).observe(sc);
+  } else { sc.classList.add('in'); }
+ }
+ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  tab.addEventListener('mousemove',function(e){
+   var b=tab.getBoundingClientRect();
+   var px=(e.clientX-b.left)/b.width-.5, py=(e.clientY-b.top)/b.height-.5;
+   tab.classList.add('tilting');
+   tab.style.setProperty('--igy',(px*6).toFixed(2)+'deg');
+   tab.style.setProperty('--igx',(-py*4.5).toFixed(2)+'deg');
+  });
+  tab.addEventListener('mouseleave',function(){
+   tab.classList.remove('tilting');
+   tab.style.setProperty('--igy','0deg');
+   tab.style.setProperty('--igx','0deg');
+  });
+ }
  if(slides.length<2)tab.classList.add('solo');
  show(0);
 })();
