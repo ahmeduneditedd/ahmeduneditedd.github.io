@@ -787,3 +787,15 @@ body.pg-home .hero-o .name{color:#b84a68}
 @media(hover:none),(pointer:coarse){.ig-tab{transform:rotate(.8deg)}}
 @media(max-width:860px){.ig-tab{transform:none}}
 @media(prefers-reduced-motion:reduce){.ig-tab{transform:rotate(.8deg);transition:none}.info-ghost{animation:none}}
+
+/* narrow widths: taglines fill the column instead of hanging off to the side */
+@media(max-width:860px){
+ .page-intro{max-width:none}
+ .pg-outloud .page-intro{max-width:none;margin-left:auto;margin-right:auto}
+}
+
+/* narrow widths: body paragraphs fill the centred column instead of hanging left */
+@media(max-width:860px){
+ .pg-outloud .page-intro,.pg-outloud .sect p,.pg-outloud .proj-lead p,.pg-outloud .proj-row p,.pg-outloud .proj-ws p,.pg-outloud .info-text p,.pg-outloud .band p{max-width:none;margin-left:auto;margin-right:auto}
+ .pg-outloud .proj-text,.pg-outloud .proj-lead,.pg-outloud .info-text{width:100%}
+}
